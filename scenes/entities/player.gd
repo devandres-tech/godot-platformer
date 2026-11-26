@@ -1,0 +1,31 @@
+extends CharacterBody2D
+
+var direction_x: float
+# make it an integer
+var speed := 50
+# export variables to edit in the inspector
+@export var jump_strength := 10
+@export var gravity := 10
+# custom signal
+signal shoot(pos: Vector2, dir: Vector2)
+
+func get_input():
+	direction_x = Input.get_axis("left", "right")
+	if Input.is_action_just_pressed("jump"):
+		velocity.y = -jump_strength
+	if Input.is_action_just_pressed("shoot") and $ReloadTimer.time_left == 0:
+		print("shooting!")
+		# trigger custom signal on player
+		# normalize the vector so each one gets a standard szie of 1
+		shoot.emit(position, get_local_mouse_position().normalized())
+		$ReloadTimer.start()
+		
+func apply_gravity(delta):
+	# standardize frame rates
+	velocity.y += gravity * delta
+
+func _physics_process(delta: float) -> void:
+	get_input()
+	velocity.x = direction_x * speed
+	apply_gravity(delta)
+	move_and_slide()
