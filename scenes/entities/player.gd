@@ -32,4 +32,9 @@ func _physics_process(delta: float) -> void:
 	animation()
 
 func animation():
-	$AnimationPlayer.current_animation = 'run' if direction_x else 'idel'
+	$Legs.flip_h = direction_x < 0
+	if is_on_floor():
+		$AnimationPlayer.current_animation = 'run' if direction_x else 'idel'
+	else:
+		$AnimationPlayer.current_animation = 'jump'
+	
