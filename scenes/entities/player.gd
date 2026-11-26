@@ -29,3 +29,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = direction_x * speed
 	apply_gravity(delta)
 	move_and_slide()
+	animation()
+
+func animation():
+	$AnimationPlayer.current_animation = 'run' if direction_x else 'idel'
