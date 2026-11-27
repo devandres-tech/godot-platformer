@@ -9,12 +9,22 @@ var speed := 50
 # custom signal
 signal shoot(pos: Vector2, dir: Vector2)
 
+const gun_directions = {
+	Vector2i(1,0):	0,
+	Vector2i(1,1):	1,
+	Vector2i(0,1):	2,
+	Vector2i(-1,1):	3,
+	Vector2i(-1,0):	4,
+	Vector2i(-1,-1): 5,
+	Vector2i(0,-1):	6,
+	Vector2i(1,-1):	7
+}
+
 func get_input():
 	direction_x = Input.get_axis("left", "right")
 	if Input.is_action_just_pressed("jump"):
 		velocity.y = -jump_strength
 	if Input.is_action_just_pressed("shoot") and $ReloadTimer.time_left == 0:
-		print("shooting!")
 		# trigger custom signal on player
 		# normalize the vector so each one gets a standard szie of 1
 		shoot.emit(position, get_local_mouse_position().normalized())
@@ -37,4 +47,8 @@ func animation():
 		$AnimationPlayer.current_animation = 'run' if direction_x else 'idel'
 	else:
 		$AnimationPlayer.current_animation = 'jump'
+	var raw_dir = get_local_mouse_position().normalized()
+	var adjusted_dir = Vector2i(round(raw_dir.x), round(raw_dir.y))
+	$Torso.frame = gun_directions[adjusted_dir]
+	
 	
