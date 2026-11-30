@@ -30,8 +30,10 @@ func get_input():
 		shoot.emit(position, get_local_mouse_position().normalized())
 		$ReloadTimer.start()
 		var tween = get_tree().create_tween()
+		# Animate marker scale property using a tween
 		tween.tween_property($Marker, "scale", Vector2(0.1,0.1), 0.2)
 		tween.tween_property($Marker, "scale", Vector2(0.5,0.5), 0.4)
+		# Animate bullet
 		
 func apply_gravity(delta):
 	# standardize frame rates

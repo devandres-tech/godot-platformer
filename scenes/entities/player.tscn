@@ -112,5 +112,5 @@ hframes = 8
 vframes = 3
 
 [node name="Marker" type="Sprite2D" parent="." unique_id=2079643352]
-scale = Vector2(1e-05, 1e-05)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("3_1ie0h")
