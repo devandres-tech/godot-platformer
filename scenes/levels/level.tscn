@@ -2,24 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://pbmoqjvodepq" path="res://scenes/entities/player.tscn" id="1_377w7"]
 [ext_resource type="Script" uid="uid://tqgb6tio0scc" path="res://scenes/levels/level.gd" id="1_bovvr"]
-[ext_resource type="Texture2D" uid="uid://umouuttstq53" path="res://icon.svg" id="2_b2cq8"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_umreq"]
-size = Vector2(373, 196)
+[sub_resource type="TileSet" id="TileSet_bovvr"]
 
 [node name="Level" type="Node2D" unique_id=1479532506]
 script = ExtResource("1_bovvr")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1474712501]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=847734908]
-position = Vector2(368.5, 244)
-shape = SubResource("RectangleShape2D_umreq")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1598499319]
-position = Vector2(291.5, 210)
-scale = Vector2(1.7109375, 1)
-texture = ExtResource("2_b2cq8")
 
 [node name="Entities" type="Node2D" parent="." unique_id=507395346]
 
@@ -27,5 +14,8 @@ texture = ExtResource("2_b2cq8")
 position = Vector2(289, 111)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1395610189]
+tile_set = SubResource("TileSet_bovvr")
 
 [connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]
