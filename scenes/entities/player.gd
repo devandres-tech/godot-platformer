@@ -29,6 +29,9 @@ func get_input():
 		# normalize the vector so each one gets a standard szie of 1
 		shoot.emit(position, get_local_mouse_position().normalized())
 		$ReloadTimer.start()
+		var tween = get_tree().create_tween()
+		tween.tween_property($Marker, "scale", Vector2(0.1,0.1), 0.2)
+		tween.tween_property($Marker, "scale", Vector2(0.5,0.5), 0.4)
 		
 func apply_gravity(delta):
 	# standardize frame rates
@@ -50,5 +53,11 @@ func animation():
 	var raw_dir = get_local_mouse_position().normalized()
 	var adjusted_dir = Vector2i(round(raw_dir.x), round(raw_dir.y))
 	$Torso.frame = gun_directions[adjusted_dir]
+	update_marker()
+	
+
+# Set the position marker to player mouse pointer
+func update_marker():
+	$Marker.position = get_local_mouse_position().normalized() * 40
 	
 	
