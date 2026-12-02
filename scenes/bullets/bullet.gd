@@ -13,5 +13,5 @@ func setup(pos: Vector2, dir: Vector2):
 	direction = dir
 
 func _physics_process(delta: float) -> void:
-	position += direction * 30 * delta
+	position += direction * 100 * delta
 	

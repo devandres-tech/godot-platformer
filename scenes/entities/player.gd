@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 var direction_x: float
 # make it an integer
-var speed := 50
+var speed := 80
 # export variables to edit in the inspector
 @export var jump_strength := 10
 @export var gravity := 10
