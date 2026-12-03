@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://tqgb6tio0scc" path="res://scenes/levels/level.gd" id="1_bovvr"]
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="3_b2cq8"]
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_xb4v1"]
+[ext_resource type="PackedScene" uid="uid://jolhvsfm1d1o" path="res://scenes/entities/drone.tscn" id="5_urvlt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_urvlt"]
 texture = ExtResource("3_b2cq8")
@@ -2812,6 +2813,10 @@ tile_set = SubResource("TileSet_ouxo3")
 
 [node name="Player" parent="Entities" unique_id=271294113 instance=ExtResource("1_377w7")]
 position = Vector2(341, 70)
+
+[node name="Drone" parent="Entities" unique_id=1874298530 instance=ExtResource("5_urvlt")]
+position = Vector2(432, 40)
+scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]
 
