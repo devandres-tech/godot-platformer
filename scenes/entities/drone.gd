@@ -35,11 +35,17 @@ func explode():
 		$ExplosionSprite.show()
 		$AnimationPlayer.play("explosion")
 		await $AnimationPlayer.animation_finished
-		# explode nearby drones
-		for drone in get_tree().get_nodes_in_group("Drones"):
-			if position.distance_to(drone.position) < 20:
-				drone.explode()
 		queue_free()
-		# check if there are any drones nerby
-		
-		# if there is, eplode that drone
+
+func chain_reaction():
+	# explode nearby drones
+	for drone in get_tree().get_nodes_in_group("Drones"):
+		if position.distance_to(drone.position) < 30:
+			drone.explode()
+	
+	
+	
+	
+	
+	
+	
