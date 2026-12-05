@@ -4,6 +4,9 @@ var speed := 50
 var player: CharacterBody2D
 var health := 3
 
+func _ready() -> void:
+	print(get_tree().get_nodes_in_group("Drones"))
+
 func _on_detection_area_body_entered(player_body: Node2D) -> void:
 	player = player_body
 

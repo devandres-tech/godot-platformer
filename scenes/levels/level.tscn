@@ -2818,6 +2818,18 @@ position = Vector2(341, 70)
 position = Vector2(483, 50)
 scale = Vector2(1.0820569, 1.0820569)
 
+[node name="Drone2" parent="Entities" unique_id=667637799 instance=ExtResource("5_urvlt")]
+position = Vector2(644, 72)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone3" parent="Entities" unique_id=214974414 instance=ExtResource("5_urvlt")]
+position = Vector2(570, -30)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone4" parent="Entities" unique_id=1182566060 instance=ExtResource("5_urvlt")]
+position = Vector2(358, 10)
+scale = Vector2(1.0820569, 1.0820569)
+
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]
 
 [connection signal="shoot" from="Entities/Player" to="." method="_on_player_shoot"]

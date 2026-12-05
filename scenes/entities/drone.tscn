@@ -85,7 +85,7 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_d4cbq"]
 radius = 13.0
 
-[node name="Drone" type="CharacterBody2D" unique_id=1874298530]
+[node name="Drone" type="CharacterBody2D" unique_id=1874298530 groups=["Drones"]]
 collision_layer = 4
 collision_mask = 11
 script = ExtResource("1_n87ok")
