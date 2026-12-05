@@ -2815,7 +2815,7 @@ tile_set = SubResource("TileSet_ouxo3")
 position = Vector2(341, 70)
 
 [node name="Drone" parent="Entities" unique_id=1874298530 instance=ExtResource("5_urvlt")]
-position = Vector2(432, 40)
+position = Vector2(483, 50)
 scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]
