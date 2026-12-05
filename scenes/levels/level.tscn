@@ -2812,22 +2812,22 @@ tile_set = SubResource("TileSet_ouxo3")
 [node name="Entities" type="Node2D" parent="." unique_id=507395346]
 
 [node name="Player" parent="Entities" unique_id=271294113 instance=ExtResource("1_377w7")]
-position = Vector2(341, 70)
+position = Vector2(228, 128)
 
 [node name="Drone" parent="Entities" unique_id=1874298530 instance=ExtResource("5_urvlt")]
-position = Vector2(483, 50)
+position = Vector2(563, 15.000002)
 scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Drone2" parent="Entities" unique_id=667637799 instance=ExtResource("5_urvlt")]
-position = Vector2(644, 72)
+position = Vector2(573, 83)
 scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Drone3" parent="Entities" unique_id=214974414 instance=ExtResource("5_urvlt")]
-position = Vector2(570, -30)
+position = Vector2(390, 39)
 scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Drone4" parent="Entities" unique_id=1182566060 instance=ExtResource("5_urvlt")]
-position = Vector2(358, 10)
+position = Vector2(406, 61)
 scale = Vector2(1.0820569, 1.0820569)
 
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]

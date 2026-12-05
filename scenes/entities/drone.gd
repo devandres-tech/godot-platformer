@@ -22,19 +22,24 @@ func _on_detection_area_body_exited(player_body: Node2D) -> void:
 
 
 func _on_collision_area_body_entered(_body: Node2D) -> void:
-	speed = 0
-	$AnimatedSprite2D.hide()
-	$ExplosionSprite.show()
-	$AnimationPlayer.play("explosion")
-	await $AnimationPlayer.animation_finished
-	queue_free()
-
+	explode()
+	
 func hit():
 	health -= 1
 	if health <= 0:
+		explode()
+
+func explode():
 		speed = 0
 		$AnimatedSprite2D.hide()
 		$ExplosionSprite.show()
 		$AnimationPlayer.play("explosion")
 		await $AnimationPlayer.animation_finished
+		# explode nearby drones
+		for drone in get_tree().get_nodes_in_group("Drones"):
+			if position.distance_to(drone.position) < 20:
+				drone.explode()
 		queue_free()
+		# check if there are any drones nerby
+		
+		# if there is, eplode that drone
