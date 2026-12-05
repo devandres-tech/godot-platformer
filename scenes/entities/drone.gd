@@ -2,6 +2,7 @@ extends CharacterBody2D
 var direction: Vector2
 var speed := 50
 var player: CharacterBody2D
+var health := 3
 
 func _on_detection_area_body_entered(player_body: Node2D) -> void:
 	player = player_body
@@ -18,5 +19,19 @@ func _on_detection_area_body_exited(player_body: Node2D) -> void:
 
 
 func _on_collision_area_body_entered(_body: Node2D) -> void:
+	speed = 0
+	$AnimatedSprite2D.hide()
 	$ExplosionSprite.show()
 	$AnimationPlayer.play("explosion")
+	await $AnimationPlayer.animation_finished
+	queue_free()
+
+func hit():
+	health -= 1
+	if health <= 0:
+		speed = 0
+		$AnimatedSprite2D.hide()
+		$ExplosionSprite.show()
+		$AnimationPlayer.play("explosion")
+		await $AnimationPlayer.animation_finished
+		queue_free()
