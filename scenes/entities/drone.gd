@@ -28,6 +28,10 @@ func hit():
 	health -= 1
 	if health <= 0:
 		explode()
+	# control shader paramter
+	var tween = create_tween()
+	tween.tween_property($AnimatedSprite2D.material, 'shader_parameter/Progress', 0.0, 0.2)
+	tween.tween_property($AnimatedSprite2D.material, 'shader_parameter/Progress', 1.0, 0.5)
 
 func explode():
 		speed = 0

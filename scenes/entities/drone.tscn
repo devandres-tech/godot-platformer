@@ -9,7 +9,7 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fg6sn"]
 shader = ExtResource("2_6vf5s")
 shader_parameter/Color = Color(1, 1, 1, 1)
-shader_parameter/Progress = 0.0
+shader_parameter/Progress = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n87ok"]
 atlas = ExtResource("1_gs6nb")
