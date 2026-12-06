@@ -1,11 +1,13 @@
 extends Area2D
 
 var direction: Vector2
+var speed := 200
 
 # Runs each time a bullet is spwan
 func _ready() -> void:
 	var tween = get_tree().create_tween()
 	tween.tween_property($SpriteBullet, "scale", Vector2.ONE, 0.5).from(Vector2.ZERO)
+	$AudioStreamPlayer2D.play()
 
 
 func setup(pos: Vector2, dir: Vector2):
@@ -13,7 +15,7 @@ func setup(pos: Vector2, dir: Vector2):
 	direction = dir
 
 func _physics_process(delta: float) -> void:
-	position += direction * 100 * delta
+	position += direction * speed * delta
 	
 
 

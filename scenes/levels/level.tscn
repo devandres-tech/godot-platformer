@@ -2826,6 +2826,58 @@ position = Vector2(106, 134)
 position = Vector2(563, 15.000002)
 scale = Vector2(1.0820569, 1.0820569)
 
+[node name="Drone2" parent="Entities" unique_id=661580396 instance=ExtResource("5_urvlt")]
+position = Vector2(318, 78)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone4" parent="Entities" unique_id=900519764 instance=ExtResource("5_urvlt")]
+position = Vector2(141, 376)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone8" parent="Entities" unique_id=1377198993 instance=ExtResource("5_urvlt")]
+position = Vector2(443, 371)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone9" parent="Entities" unique_id=1169433018 instance=ExtResource("5_urvlt")]
+position = Vector2(407, 430.00003)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone10" parent="Entities" unique_id=981800329 instance=ExtResource("5_urvlt")]
+position = Vector2(500, 432)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone11" parent="Entities" unique_id=643305280 instance=ExtResource("5_urvlt")]
+position = Vector2(538, 380)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone12" parent="Entities" unique_id=1320313971 instance=ExtResource("5_urvlt")]
+position = Vector2(558, 426)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone13" parent="Entities" unique_id=177916315 instance=ExtResource("5_urvlt")]
+position = Vector2(616.00006, 345)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone14" parent="Entities" unique_id=257305600 instance=ExtResource("5_urvlt")]
+position = Vector2(556, 314)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone5" parent="Entities" unique_id=172534729 instance=ExtResource("5_urvlt")]
+position = Vector2(86, 335)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone6" parent="Entities" unique_id=458620248 instance=ExtResource("5_urvlt")]
+position = Vector2(138, 318)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone7" parent="Entities" unique_id=2008563475 instance=ExtResource("5_urvlt")]
+position = Vector2(138, 318)
+scale = Vector2(1.0820569, 1.0820569)
+
+[node name="Drone3" parent="Entities" unique_id=262843697 instance=ExtResource("5_urvlt")]
+position = Vector2(399, 25)
+scale = Vector2(1.0820569, 1.0820569)
+
 [node name="Bullets" type="Node2D" parent="." unique_id=594144138]
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=1494474677]

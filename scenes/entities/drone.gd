@@ -3,6 +3,7 @@ var direction: Vector2
 var speed := 50
 var player: CharacterBody2D
 var health := 3
+var is_exploding: bool = false
 
 func _ready() -> void:
 	print(get_tree().get_nodes_in_group("Drones"))
@@ -15,7 +16,7 @@ func _physics_process(_delta: float) -> void:
 		var dir = (player.global_position - global_position).normalized()
 		velocity = dir * speed
 		move_and_slide()
-
+		
 func _on_detection_area_body_exited(player_body: Node2D) -> void:
 	if player == player_body:
 		player = null
@@ -34,18 +35,23 @@ func hit():
 	tween.tween_property($AnimatedSprite2D.material, 'shader_parameter/Progress', 1.0, 0.5)
 
 func explode():
-		speed = 0
-		$AnimatedSprite2D.hide()
-		$ExplosionSprite.show()
-		$AnimationPlayer.play("explosion")
-		await $AnimationPlayer.animation_finished
-		queue_free()
+	if is_exploding:
+		return
+	is_exploding = true
+	$AudioStreamPlayer2D.play()
+	speed = 0
+	$AnimatedSprite2D.hide()
+	$ExplosionSprite.show()
+	$AnimationPlayer.play("explosion")
+	await $AnimationPlayer.animation_finished
+	queue_free()
 
 func chain_reaction():
 	# explode nearby drones
 	for drone in get_tree().get_nodes_in_group("Drones"):
 		if position.distance_to(drone.position) < 30:
-			drone.explode()
+			if not is_exploding:
+				drone.explode()
 	
 	
 	
