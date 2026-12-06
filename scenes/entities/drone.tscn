@@ -2,8 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="1_gs6nb"]
 [ext_resource type="Script" uid="uid://cqu8uq7o3bnde" path="res://scenes/entities/drone.gd" id="1_n87ok"]
+[ext_resource type="Shader" uid="uid://75ffqwjbv6pn" path="res://scenes/shaders/drone.tres" id="2_6vf5s"]
 [ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/fire/explosion.png" id="3_xcp44"]
 [ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="4_0tq5o"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fg6sn"]
+shader = ExtResource("2_6vf5s")
+shader_parameter/Color = Color(1, 1, 1, 1)
+shader_parameter/Progress = 0.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n87ok"]
 atlas = ExtResource("1_gs6nb")
@@ -136,15 +142,18 @@ collision_mask = 11
 script = ExtResource("1_n87ok")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1835850619]
+material = SubResource("ShaderMaterial_fg6sn")
 sprite_frames = SubResource("SpriteFrames_as38o")
 autoplay = "default"
 frame = 2
 frame_progress = 0.8913149
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1822513900]
+visible = false
 shape = SubResource("CircleShape2D_as38o")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=207079176]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
@@ -161,6 +170,7 @@ libraries/ = SubResource("AnimationLibrary_6vf5s")
 autoplay = &"red light"
 
 [node name="CollisionArea" type="Area2D" parent="." unique_id=1317795080]
+visible = false
 collision_layer = 0
 collision_mask = 2
 
